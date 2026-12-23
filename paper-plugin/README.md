@@ -28,4 +28,4 @@ This is the **Paper server plugin** version of the DABREAKR SMP add-on. Same fea
 3. For Bedrock cross-play also put the **Geyser-Spigot** and **Floodgate** jars in `plugins/`.
 4. Restart. Configure `plugins/DabreakrSMP/config.yml` (duel arena coordinates, salah times, starter money).
 
-*Rank gear menu, duels kits/spectate, images, tags, effect shop, lobby and the remaining Bedrock-pack features are being ported — this jar updates as each module lands.*
+*Next up: rank gear menu, duels kits/spectate/rounds, images, tags, effect shop, lobby, starter kit — this jar updates as each module lands.*
