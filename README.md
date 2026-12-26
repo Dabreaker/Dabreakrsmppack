@@ -3,7 +3,7 @@
 Bedrock add-on: economy & shop, ranks, homes/teleports, teams, auction house, pets, PvP duels,
 login lobby, and the **Titan boss event** (cages, kit, rewards).
 
-**Current build: v1.13.106** — `DABREAKR_SMP_v1_13_106.mcaddon`
+**Current build: v1.13.107** — `DABREAKR_SMP_v1_13_107.mcaddon`
 
 ---
 
@@ -11,7 +11,7 @@ login lobby, and the **Titan boss event** (cages, kit, rewards).
 
 | Pack | UUID | Current version |
 |---|---|---|
-| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.90` |
+| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.91` |
 | Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.24` |
 
 **These UUIDs must never change.** Worlds pin their pack list to the UUID; if it changes, Minecraft sees a
@@ -25,11 +25,11 @@ Known bad IDs from older builds — delete these if they are installed:
 
 ## Install
 
-1. Import `DABREAKR_SMP_v1_13_106.mcaddon` (both packs at once), **or** the two separate files
-   `DABREAKR_SMP_BP_v1_13_106.mcpack` + `Dabreakr_Pets_RP_v1_13_106.mcpack`.
+1. Import `DABREAKR_SMP_v1_13_107.mcaddon` (both packs at once), **or** the two separate files
+   `DABREAKR_SMP_BP_v1_13_107.mcpack` + `Dabreakr_Pets_RP_v1_13_107.mcpack`.
 2. World settings → activate **both** packs (behavior + resource).
-3. Join and check: `/pet version` → `1.13.106`; content log shows
-   `[DABREAKR] v1.13.106 modules: … commands: 67 | failed: 0` and `[Guard] anti-cheat armed …`.
+3. Join and check: `/pet version` → `1.13.107`; content log shows
+   `[DABREAKR] v1.13.107 modules: … commands: 67 | failed: 0` and `[Guard] anti-cheat armed …`.
 
 If a world still refuses to pick the pack up, `world_behavior_packs.json` and `world_resource_packs.json`
 in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world closed).
@@ -41,8 +41,9 @@ in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world
 | Path | Content |
 |---|---|
 | `DABREAKR_SMP_v1_13_105.mcaddon` | both packs in one file |
-| `DABREAKR_SMP_BP_v1_13_106.mcpack` / `Dabreakr_Pets_RP_v1_13_106.mcpack` | behavior / resource pack separately |
+| `DABREAKR_SMP_BP_v1_13_107.mcpack` / `Dabreakr_Pets_RP_v1_13_107.mcpack` | behavior / resource pack separately |
 | `world_behavior_packs.json`, `world_resource_packs.json` | world pack lists pointing at the correct IDs + versions |
+| `docs/SATURATION_HUD_v1_13_107.md` | the drumstick row on the bottom bar |
 | `docs/VIBRANT_VISUALS_v1_13_106.md` | Vibrant Visuals: why it was off and how to switch it on |
 | `docs/WORLD_FILES_v1_13_104.md` | install & pack-ID walkthrough |
 | `docs/HOW_TO_SETUP_TITAN_v1_13_101.md` | Titan event setup via the `/daeventset` menu |
@@ -53,6 +54,6 @@ in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world
 ## Version history
 
 Full notes: `DABREAKR_SMP_BP/CHANGELOG.txt` inside the pack.
-Latest: **v1.13.106** Vibrant Visuals fix (pbr capability + texture sets) · v1.13.105 Java saturation & hunger (real exhaustion, saturation drain, fast/slow/no regen, starvation) · v1.13.104 pack-ID fix · v1.13.103 boot diagnostics · v1.13.102 statues never spin ·
+Latest: **v1.13.107** visible saturation bar (Java-style drumsticks that shake and flash) · v1.13.106 Vibrant Visuals fix (pbr capability + texture sets) · v1.13.105 Java saturation & hunger (real exhaustion, saturation drain, fast/slow/no regen, starvation) · v1.13.104 pack-ID fix · v1.13.103 boot diagnostics · v1.13.102 statues never spin ·
 v1.13.101 `/daeventset` menu · v1.13.100 cage exit no longer ends the match + 1-block statues ·
 v1.13.99 command anti-cheat, kit vanishes on death, one Titan reward per player.
