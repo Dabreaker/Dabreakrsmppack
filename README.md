@@ -26,7 +26,7 @@ Known bad IDs from older builds — delete these if they are installed:
 ## Install
 
 1. Import `DABREAKR_SMP_v1_13_110.mcaddon` (both packs at once), **or** the two separate files
-   `DABREAKR_SMP_BP_v1_13_110.mcpack` + `Dabreakr_Pets_RP_v1_13_108.mcpack`.
+   `DABREAKR_SMP_BP_v1_13_110.mcpack` + `Dabreakr_Pets_RP_v1_13_110.mcpack`.
 2. World settings → activate **both** packs (behavior + resource).
 3. Join and check: `/pet version` → `1.13.110`; content log shows
    `[DABREAKR] v1.13.110 modules: … commands: 67 | failed: 0` and `[Guard] anti-cheat armed …`.
@@ -41,7 +41,7 @@ in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world
 | Path | Content |
 |---|---|
 | `DABREAKR_SMP_v1_13_105.mcaddon` | both packs in one file |
-| `DABREAKR_SMP_BP_v1_13_110.mcpack` / `Dabreakr_Pets_RP_v1_13_108.mcpack` | behavior / resource pack separately |
+| `DABREAKR_SMP_BP_v1_13_110.mcpack` / `Dabreakr_Pets_RP_v1_13_110.mcpack` | behavior / resource pack separately |
 | `world_behavior_packs.json`, `world_resource_packs.json` | world pack lists pointing at the correct IDs + versions |
 | `docs/VIBRANT_VISUALS_VERIFY_v1_13_110.md` | /vv, and the server property that blocks VV by default |
 | `docs/JAVA_FOOD_VALUES_v1_13_109.md` | every food with its Java hunger + saturation |
@@ -53,6 +53,13 @@ in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world
 | `docs/ANTICHEAT_v1_13_99.md` | command guard reference (what is staff-only / blocked in fights) |
 | `docs/HOW_TO_TEST_TITAN_v1_13_98.md`, `docs/HOW_TO_TEST_v1_13_98.md` | fight mechanics + full test walkthrough (still valid) |
 | `paper-plugin/` | Java-side helper (unrelated to the Bedrock pack) |
+
+## File naming
+
+Each build ships three files with the same version number: `DABREAKR_SMP_vX.mcaddon` (both packs),
+`DABREAKR_SMP_BP_vX.mcpack` (behavior pack only) and `Dabreakr_Pets_RP_vX.mcpack` (resource pack only).
+When a build only touches one side, the other side is still republished under that build number, so the
+three files always match. Check the manifest inside the file for the real pack version.
 
 ## Version history
 
