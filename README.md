@@ -1,0 +1,57 @@
+# DABREAKR SMP (all-in-one)
+
+Bedrock add-on: economy & shop, ranks, homes/teleports, teams, auction house, pets, PvP duels,
+login lobby, and the **Titan boss event** (cages, kit, rewards).
+
+**Current build: v1.13.104** — `DABREAKR_SMP_v1_13_104.mcaddon`
+
+---
+
+## Pack IDs — read this before building
+
+| Pack | UUID | Current version |
+|---|---|---|
+| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.88` |
+| Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.24` |
+
+**These UUIDs must never change.** Worlds pin their pack list to the UUID; if it changes, Minecraft sees a
+different pack, keeps running the old one, and no new code loads (that is exactly what happened in
+v1.13.95 – v1.13.103, which were accidentally shipped under `…5ec5721027e1`). Only the *version numbers* go up.
+
+Known bad IDs from older builds — delete these if they are installed:
+`…5ec5681027e1`, `…5ec5691027e1`, `…5ec5701027e1`, `…5ec5711027e1`, `…5ec5721027e1`.
+
+---
+
+## Install
+
+1. Import `DABREAKR_SMP_v1_13_104.mcaddon` (both packs at once), **or** the two separate files
+   `DABREAKR_SMP_BP_v1_13_104.mcpack` + `Dabreakr_Pets_RP_v1_13_104.mcpack`.
+2. World settings → activate **both** packs (behavior + resource).
+3. Join and check: `/pet version` → `1.13.104`; content log shows
+   `[DABREAKR] v1.13.104 modules: … commands: 67 | failed: 0` and `[Guard] anti-cheat armed …`.
+
+If a world still refuses to pick the pack up, `world_behavior_packs.json` and `world_resource_packs.json`
+in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world closed).
+
+---
+
+## Files
+
+| Path | Content |
+|---|---|
+| `DABREAKR_SMP_v1_13_104.mcaddon` | both packs in one file |
+| `DABREAKR_SMP_BP_v1_13_104.mcpack` / `Dabreakr_Pets_RP_v1_13_104.mcpack` | behavior / resource pack separately |
+| `world_behavior_packs.json`, `world_resource_packs.json` | world pack lists pointing at the correct IDs + versions |
+| `docs/WORLD_FILES_v1_13_104.md` | install & pack-ID walkthrough |
+| `docs/HOW_TO_SETUP_TITAN_v1_13_101.md` | Titan event setup via the `/daeventset` menu |
+| `docs/ANTICHEAT_v1_13_99.md` | command guard reference (what is staff-only / blocked in fights) |
+| `docs/HOW_TO_TEST_TITAN_v1_13_98.md`, `docs/HOW_TO_TEST_v1_13_98.md` | fight mechanics + full test walkthrough (still valid) |
+| `paper-plugin/` | Java-side helper (unrelated to the Bedrock pack) |
+
+## Version history
+
+Full notes: `DABREAKR_SMP_BP/CHANGELOG.txt` inside the pack.
+Latest: **v1.13.104** pack-ID fix · v1.13.103 boot diagnostics · v1.13.102 statues never spin ·
+v1.13.101 `/daeventset` menu · v1.13.100 cage exit no longer ends the match + 1-block statues ·
+v1.13.99 command anti-cheat, kit vanishes on death, one Titan reward per player.
