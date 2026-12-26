@@ -31,10 +31,10 @@ was silently locked out of Vibrant Visuals. That is fixed in v1.13.106.
    while playing.
 4. Check the device: Vibrant Visuals needs DirectX 12-class hardware on Windows, and is not
    available on Nintendo Switch, ChromeOS, Amazon Fire or older phones.
-5. On the server host, make sure `server.properties` does **not** contain
-   `disable-client-vibrant-visuals=true`. If the line is missing or commented out with `#`,
-   Vibrant Visuals is allowed. (This key exists in the current BDS build — the pack itself
-   cannot switch it on, only the host can.)
+5. On the server host, `server.properties` must contain **`disable-client-vibrant-visuals=false`**.
+   The key's default is `true`, so a missing line or a commented-out `#disable-client-vibrant-visuals=true`
+   still means Vibrant Visuals is forced off for every client. This is wrong in the original
+   version of this guide — see `docs/VIBRANT_VISUALS_VERIFY_v1_13_110.md`.
 6. Any *other* resource pack still applied to the world or in Global Resources that lacks
    `pbr` will lock Vibrant Visuals again. Disable the others one at a time to find a culprit —
    our pack is no longer one of them.
