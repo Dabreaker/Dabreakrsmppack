@@ -1,9 +1,9 @@
 # DABREAKR SMP (all-in-one)
 
 Bedrock add-on: economy & shop, ranks, homes/teleports, teams, auction house, pets, PvP duels,
-login lobby, the **statue manager** (`/statues`), and the **Titan boss event** (cages, kit, rewards).
+login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/modes`: Peaceful / Normal), and the **Titan boss event** (cages, kit, rewards).
 
-**Current build: v1.13.111** — `DABREAKR_SMP_v1_13_111.mcaddon`
+**Current build: v1.13.123** — `DABREAKR_SMP_v1_13_123.mcaddon`
 
 ---
 
@@ -11,8 +11,8 @@ login lobby, the **statue manager** (`/statues`), and the **Titan boss event** (
 
 | Pack | UUID | Current version |
 |---|---|---|
-| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.95` |
-| Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.28` |
+| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.107` |
+| Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.30` |
 
 **These UUIDs must never change.** Worlds pin their pack list to the UUID; if it changes, Minecraft sees a
 different pack, keeps running the old one, and no new code loads (that is exactly what happened in
@@ -25,11 +25,11 @@ Known bad IDs from older builds — delete these if they are installed:
 
 ## Install
 
-1. Import `DABREAKR_SMP_v1_13_111.mcaddon` (both packs at once), **or** the two separate files
-   `DABREAKR_SMP_BP_v1_13_111.mcpack` + `Dabreakr_Pets_RP_v1_13_111.mcpack`.
+1. Import `DABREAKR_SMP_v1_13_123.mcaddon` (both packs at once), **or** the two separate files
+   `DABREAKR_SMP_BP_v1_13_123.mcpack` + `Dabreakr_Pets_RP_v1_13_123.mcpack`.
 2. World settings → activate **both** packs (behavior + resource).
-3. Join and check: `/pet version` → `1.13.111`; content log shows
-   `[DABREAKR] v1.13.111 modules: … titan-event, statues | commands: 69 | failed: 0` and `[Guard] anti-cheat armed …`.
+3. Join and check: `/pet version` → `1.13.123`; content log shows
+   `[DABREAKR] v1.13.123 modules: … titan-event, modes, statues | commands: 71 | failed: 0` and `[Guard] anti-cheat armed …`.
 
 If a world still refuses to pick the pack up, `world_behavior_packs.json` and `world_resource_packs.json`
 in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world closed).
@@ -40,9 +40,10 @@ in this repo are ready to drop into `com.mojang/minecraftWorlds/<world>/` (world
 
 | Path | Content |
 |---|---|
-| `DABREAKR_SMP_v1_13_111.mcaddon` | both packs in one file |
-| `DABREAKR_SMP_BP_v1_13_111.mcpack` / `Dabreakr_Pets_RP_v1_13_111.mcpack` | behavior / resource pack separately |
+| `DABREAKR_SMP_v1_13_123.mcaddon` | both packs in one file |
+| `DABREAKR_SMP_BP_v1_13_123.mcpack` / `Dabreakr_Pets_RP_v1_13_123.mcpack` | behavior / resource pack separately |
 | `world_behavior_packs.json`, `world_resource_packs.json` | world pack lists pointing at the correct IDs + versions |
+| `docs/MODES_v1_13_123.md` | `/modes`: Peaceful (default) or Normal PvP, and how the block is enforced |
 | `docs/STATUES_v1_13_111.md` | the statue manager (`/statues`), the four statue kinds, facings, newcomer lobby |
 | `docs/VIBRANT_VISUALS_VERIFY_v1_13_110.md` | /vv, and the server property that blocks VV by default |
 | `docs/JAVA_FOOD_VALUES_v1_13_109.md` | every food with its Java hunger + saturation |
@@ -65,6 +66,6 @@ three files always match. Check the manifest inside the file for the real pack v
 ## Version history
 
 Full notes: `DABREAKR_SMP_BP/CHANGELOG.txt` inside the pack.
-Latest: **v1.13.111** statue manager — `/statues` (add / edit / facing / remove), player statue → world spawn, white-allay "server features" statue → `/dabreakr`, newcomer spawn lobby · v1.13.110 `/vv` graphics check + the BDS property that silently blocks Vibrant Visuals · v1.13.109 Java saturation scale (0-20) + Java food values · v1.13.108 glowing hunger bar · v1.13.107 visible saturation row (Java-style drumsticks that shake and flash) · v1.13.106 Vibrant Visuals fix (pbr capability + texture sets) · v1.13.105 Java saturation & hunger (real exhaustion, saturation drain, fast/slow/no regen, starvation) · v1.13.104 pack-ID fix · v1.13.103 boot diagnostics · v1.13.102 statues never spin ·
+Latest: **v1.13.123** `/modes` — Peaceful (default) or Normal PvP per player · v1.13.111 statue manager — `/statues` (add / edit / facing / remove), player statue → world spawn, white-allay "server features" statue → `/dabreakr`, newcomer spawn lobby · v1.13.110 `/vv` graphics check + the BDS property that silently blocks Vibrant Visuals · v1.13.109 Java saturation scale (0-20) + Java food values · v1.13.108 glowing hunger bar · v1.13.107 visible saturation row (Java-style drumsticks that shake and flash) · v1.13.106 Vibrant Visuals fix (pbr capability + texture sets) · v1.13.105 Java saturation & hunger (real exhaustion, saturation drain, fast/slow/no regen, starvation) · v1.13.104 pack-ID fix · v1.13.103 boot diagnostics · v1.13.102 statues never spin ·
 v1.13.101 `/daeventset` menu · v1.13.100 cage exit no longer ends the match + 1-block statues ·
 v1.13.99 command anti-cheat, kit vanishes on death, one Titan reward per player.
