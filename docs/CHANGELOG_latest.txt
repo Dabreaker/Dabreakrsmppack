@@ -1,3 +1,12 @@
+v1.13.130 -- START FIGHT opens /pvpa, nothing else
+  * The fight statue used to open its own opponent picker with its own queue and matchmaker. That is gone.
+    The statue now calls menus.js:openMainMenu(player) - the exact function the /pvpa command runs when
+    you type it with no argument. One PvP system, one menu, one matchmaker, one duel path.
+  * Removed with it: the dab:pvp:queue store, the auto-match queue, and /pvparena queue. /pvparena is now
+    status | set arena|exit | menu | test, and "menu" opens /pvpa for whoever runs it.
+  * The entrance statue still teleports into the arena and still saves the /return point.
+  * The BACK TO LOBBY statue is unchanged.
+
 v1.13.129 -- the PvP statue gets its own model
   * New entity dabreakr:pvp_statue: a diamond sword crossed with a diamond axe on a stone plinth, built from
     Mojang's own textures/items/diamond_sword.png and diamond_axe.png. The sprite pixels are merged into

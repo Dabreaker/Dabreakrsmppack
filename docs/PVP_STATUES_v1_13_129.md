@@ -1,9 +1,9 @@
-# PvP statues — v1.13.129
+# PvP statues — v1.13.130
 
 | Statue | Kind | Model | Right click |
 |---|---|---|---|
 | PVP ARENA (at spawn) | `pvp` | crossed diamond sword & axe, `dabreakr:pvp_statue` | enter the PvP arena |
-| START FIGHT (in arena) | `pvpfight` | same emblem | open the fight menu |
+| START FIGHT (in arena) | `pvpfight` | same emblem | opens **/pvpa** itself (menus.js openMainMenu) |
 | BACK TO LOBBY (in arena) | `pvpback` | player statue, `dabreakr:player_statue` | leave the arena |
 
 ## The emblem model
