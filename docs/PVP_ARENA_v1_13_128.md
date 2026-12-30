@@ -1,6 +1,10 @@
-# PvP arena statues — v1.13.128
+# PvP arena statues — v1.13.129
 
-Three new statue kinds, added from the normal statue manager. No new entities, no resource-pack change.
+Three new statue kinds, added from the normal statue manager.
+
+**v1.13.129 models:** `PVP ARENA` and `START FIGHT` share the new crossed sword & axe emblem
+(`dabreakr:pvp_statue`, static - no animation). `BACK TO LOBBY` is the normal player statue.
+Resource pack **1.0.31** is required; a world pinning 1.0.30 must be repointed or the emblem is invisible.
 
 ## Operator setup (5 minutes)
 

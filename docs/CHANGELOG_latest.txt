@@ -1,3 +1,16 @@
+v1.13.129 -- the PvP statue gets its own model
+  * New entity dabreakr:pvp_statue: a diamond sword crossed with a diamond axe on a stone plinth, built from
+    Mojang's own textures/items/diamond_sword.png and diamond_axe.png. The sprite pixels are merged into
+    rectangles and extruded 1 deep, so the swords and axes are the real items, not lookalikes. 123 boxes.
+  * Deliberately ANIMATED? No - this one is static. No animation, no idle bobbing, nothing.
+  * Used twice:
+      - "PvP Arena"  (the teleporter at spawn)  -> dabreakr:pvp_statue
+      - "Start Fight" (inside the arena)        -> dabreakr:pvp_statue
+  * "Back to Lobby" is a player statue again -> dabreakr:player_statue (the allay is no longer used here).
+  * /statues remove recognises dabreakr:pvp_statue too, so the emblem can be taken down like any other statue.
+  * RESOURCE PACK BUMP: 1.0.30 -> 1.0.31 (new geometry, texture, client entity + name). A world that pins
+    1.0.30 has to be pointed at 1.0.31 or the statue will be invisible.
+
 v1.13.128 -- PvP arena statues
   * THREE new statue kinds, all added from the normal statue manager (/statues -> Add):
       - PvP Arena   (entrance, put it at spawn)  right click -> enter the PvP arena
