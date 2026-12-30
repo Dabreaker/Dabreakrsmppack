@@ -1,9 +1,9 @@
 # DABREAKR SMP (all-in-one)
 
 Bedrock add-on: economy & shop, ranks, homes/teleports, teams, auction house, pets, PvP duels,
-login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/modes`: Peaceful / Normal), and the **Titan boss event** (cages, kit, rewards, story, warps).
+login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/modes`: Peaceful / Normal), the **Titan boss event** (cages, kit, rewards, story, warps) and the **PvP arena statues** (enter / fight / back).
 
-**Current build: v1.13.127** — `DABREAKR_SMP_v1_13_127.mcaddon`
+**Current build: v1.13.128** — `DABREAKR_SMP_v1_13_128.mcaddon`
 
 ---
 
@@ -11,7 +11,7 @@ login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/m
 
 | Pack | UUID | Current version |
 |---|---|---|
-| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.111` |
+| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.112` |
 | Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.30` |
 
 **These UUIDs must never change.** Worlds pin their pack list to the UUID; if it changes, Minecraft sees a

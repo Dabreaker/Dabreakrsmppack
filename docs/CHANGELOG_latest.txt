@@ -1,3 +1,18 @@
+v1.13.128 -- PvP arena statues
+  * THREE new statue kinds, all added from the normal statue manager (/statues -> Add):
+      - PvP Arena   (entrance, put it at spawn)  right click -> enter the PvP arena
+      - Start Fight (inside the arena)           right click -> pick an opponent, or wait in the queue
+      - Back        (inside the arena)           right click -> leave and go back where you came from
+  * Entering the arena remembers where you came from, so /return works exactly like it does after a warp.
+  * Start Fight opens a menu: every available player (arena players listed first), plus "wait in the queue".
+    Two players in the queue are matched automatically, so nobody has to stand around clicking.
+  * The fight itself is a normal /pvpa duel - it reuses the arena spawns, the duel kit presets, the round
+    scoring, the spectators and the inventory backup that already existed. Nothing was duplicated.
+  * Peaceful players get a clear message (run /modes and pick NORMAL) instead of a silent failure.
+  * /pvparena (operators): status | queue | test | set arena | set exit. The duel spawns themselves are still
+    /pvpa arena spawn1|spawn2.
+  * No new entities and no resource-pack change: the statues reuse the existing player / titan / allay models.
+
 v1.13.127 -- the story, the arena that repairs itself, /end and server warps
   * STORY - "you stole her child". The Allay over your spawn stones is what the server made of the Bengal
     Titan's child: a blue dress, a name tag and a job pointing newcomers at her cage. Delivered as:
