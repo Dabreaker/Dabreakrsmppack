@@ -1,3 +1,29 @@
+v1.13.132 -- BENGAL TITAN EVENT RUNS ITSELF: 1 Jan 00:00 -> 3 Jan 00:00
+  * The event no longer needs an operator to switch on. New module scripts/titan/schedule.js:
+      - 1 January, 12:00 am  -> event AUTO-ON  (cage lock, rewards live)
+      - 3 January, 12:00 am  -> event AUTO-OFF (rewards off, cages stay open for practice)
+    The window repeats every year. Times are read in UTC+6 (Dhaka) so the event opens at the players'
+    midnight no matter which time zone the server is hosted in (Bangladesh has no daylight saving).
+  * It is checked once a second, so it flips on its own clock, and it is re-synced on every server start:
+    a restart in the middle of the event comes back up with the event already ON.
+  * Shouts: a heads-up one hour and ten minutes before it opens, "EVENT IS LIVE" when it opens,
+    "EVENT HAS ENDED" when it closes. Ends any fight still running at the close.
+  * Automatic switching also opens the gates (cfg.closed = false) at the start, so an event night never
+    begins with /titan off blocking everybody.
+  * Reward claims are wiped at the moment the event opens (RESET_REWARDS_ON_START), so it can be won
+    again each year. Set that to false in schedule.js to keep the old claim list.
+  * Operators keep full control: /dabevent titan on|off still works. An "off" given DURING the event is
+    respected until the event ends (the schedule will not fight the operator every second).
+  * New: /dabevent schedule - shows the window, the next start/end and whether it is automatic.
+    /dabevent status also shows the schedule line now.
+  * Tuning in scripts/titan/schedule.js: SCHED.ENABLED, OFFSET_MINUTES (default 360 = UTC+6),
+    START / END (month, day, hour, minute), YEAR (0 = every year, e.g. 2027 = that year only),
+    WARN_MINUTES, RESET_REWARDS_ON_START.
+  * Verified on the test rig at every boundary: 31 Dec 23:59:59 OUT, 1 Jan 00:00:00 IN, 2 Jan 12:00 IN,
+    2 Jan 23:59:59 IN, 3 Jan 00:00:00 OUT. Real flips: start -> mode on, mid-window -> no change,
+    end -> mode off and the running fight was ended. Operator "off" mid-event stayed off, re-opening
+    worked, 78 commands registered, 0 failed.
+
 v1.13.131 -- ITEM TOKENS: package items, hand them over, claim them
   * /token opens the token menu. A token is a paper item with a 6-character code; the items leave
     your inventory and live inside the token until somebody claims it, so the giver pays up front.
