@@ -3,7 +3,7 @@
 Bedrock add-on: economy & shop, ranks, homes/teleports, teams, auction house, pets, PvP duels,
 login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/modes`: Peaceful / Normal), the **Titan boss event** (cages, kit, rewards, story, warps) the **PvP arena statues** (enter / fight / back) **item tokens** (`/token`) and the self-running **Bengal Titan event** (1 Jan 00:00 → 3 Jan 00:00).
 
-**Current build: v1.13.132** — `DABREAKR_SMP_v1_13_131.mcaddon`
+**Current build: v1.13.133** — `DABREAKR_SMP_v1_13_131.mcaddon`
 
 ---
 
@@ -11,7 +11,7 @@ login lobby, the **statue manager** (`/statues`), per-player **play modes** (`/m
 
 | Pack | UUID | Current version |
 |---|---|---|
-| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.116` |
+| Behavior pack | `e8783401-b92e-4f34-a5f0-5ec5671027e1` | `1.9.117` |
 | Resource pack (Dabreakr Pets) | `08a13c77-f4ea-41cf-a921-6db17bc982e3` | `1.0.30` |
 
 **These UUIDs must never change.** Worlds pin their pack list to the UUID; if it changes, Minecraft sees a

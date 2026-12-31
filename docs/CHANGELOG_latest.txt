@@ -1,3 +1,40 @@
+v1.13.133 -- NO BUILDING IN THE CAGE + /warp actually warps
+  TITAN FIGHT: nothing placeable, nothing breakable
+  * The 64 cobblestone are gone from the fight kit. The kit is now: netherite armour, sword, mace, axe,
+    spear, bow + arrow, shield, 64 wind charges, 12 god apples, 32 steak, 10 totems, and the fight potions.
+    Not one item in it can be placed.
+  * Every kit slot is now checked against the game's own block registry (BlockTypes). If a block item ever
+    finds its way into the kit config, it is refused and logged instead of being handed out.
+  * Anything placeable a fighter picks up is swept out of their inventory by the strict-kit audit
+    (cobblestone smuggled into a cage: gone within a second - verified on the rig).
+  * Placing and breaking is refused outright while you are in a fight:
+      - break: world.beforeEvents.playerBreakBlock is cancelled (the block never comes out)
+      - place: the item_use interact itself is cancelled (world.beforeEvents.playerInteractWithBlock) where
+        the API has it, and any placement that still slips through is undone on the next tick
+      - both are gated on titan/config.js ALLOW_BUILDING (currently false), so a future arena can turn it on
+  * Boot line so it is provable: "[TitanEvent] no-build gate armed: building OFF, place=after-undo,
+    break=before-cancel, interact=before-cancel".
+  * The barrier rule (bars/panes/fences/walls near a live Titan) is kept as a second line for anyone who is
+    not in the run. The block journal stays as a safety net that puts the cage back after a fight.
+
+  /WARP
+  * /warp <name> used to ignore a warp saved with /setwarp if that name was "lobby" - it always routed to
+    the Titan event lobby and could answer "The mob fight lobby is not set up yet". Fixed: a saved warp
+    ALWAYS wins, "lobby" included, and only when nobody has saved a "lobby" warp does the name fall back to
+    the Titan lobby point.
+  * /warp <name> for a name that is not a server warp now looks for a player-made public warp with that name
+    and warps there. If nothing matches you get "There is no warp called <name>" and a pointer to /warps,
+    instead of the Public Warps menu silently opening.
+  * /warp with no argument still opens the public warp menu, /warp add / /warp help unchanged.
+  * Verified on the rig: a saved lobby warp took the player to the saved spot (111,136,-28) instead of the
+    Titan lobby (103,136,-23); deleting the saved warp made the same command fall back to the Titan lobby;
+    an unknown name returned a plain refusal; no security guard blocks /warp.
+
+  Rig proof for the fight: joined a real fight through the FIGHT form (cage 1) - kit had 0 placeable items
+  and 0 cobblestone, buildBlocked(fighter) = true, a smuggled 5x cobblestone stack was swept to 0 within a
+  second, and after leaving the fight buildBlocked = false with the player's own inventory restored.
+  78 commands registered, 0 failed.
+
 v1.13.132 -- BENGAL TITAN EVENT RUNS ITSELF: 1 Jan 00:00 -> 3 Jan 00:00
   * The event no longer needs an operator to switch on. New module scripts/titan/schedule.js:
       - 1 January, 12:00 am  -> event AUTO-ON  (cage lock, rewards live)
