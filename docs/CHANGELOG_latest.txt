@@ -1,3 +1,29 @@
+v1.13.131 -- ITEM TOKENS: package items, hand them over, claim them
+  * /token opens the token menu. A token is a paper item with a 6-character code; the items leave
+    your inventory and live inside the token until somebody claims it, so the giver pays up front.
+  * Creating a token:
+      - "Everything in my inventory"  - packages every stack you carry
+      - "Choose items (toggles)"      - one toggle per item kind, default all on, then a confirm screen
+    Anything that is itself a token is skipped, so tokens cannot be nested.
+  * Enchanted gear keeps everything: enchantments, durability, lore, names, potions, dye, dynamic
+    properties - the token stores the same records the inventory backup uses.
+  * Players: ONE-TIME tokens only. The code dies the moment it is claimed and the paper is consumed.
+    A normal player may hold 3 live tokens at a time.
+  * Staff (/crules-level or permission 2): MULTI-CLAIM tokens - pick the number of claims (1-100) and
+    whether each player may claim it only once.
+  * Commands:
+      /token                  menu: create, claim, my tokens
+      /token claim [code]     claim the token in your hand, or by code
+      /token list             your live tokens (staff: every token)
+      /token item <code>      another copy of the token item (owner or staff)
+      /token info <code>      contents and claims left
+      /token delete <code>    delete a token (owner or staff) - the items inside go with it
+  * Claiming is blocked while you are in a duel or a Titan fight (same rule as /giveitems).
+  * Every token lives in its own world dynamic property (dab:token:<code>) with a light index in
+    dab:index:tokens, so a full inventory of enchanted gear cannot hit a size limit.
+  * Verified on the test rig: whole-inventory token of 6 stacks out and 6 stacks back, a 2-of-6 toggle
+    token, a 3-claim staff token handing out 15 diamonds over 3 claims then deleting itself.
+
 v1.13.130 -- START FIGHT opens /pvpa, nothing else
   * The fight statue used to open its own opponent picker with its own queue and matchmaker. That is gone.
     The statue now calls menus.js:openMainMenu(player) - the exact function the /pvpa command runs when
